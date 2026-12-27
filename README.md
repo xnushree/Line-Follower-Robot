@@ -1,20 +1,42 @@
 # Line Following Robot
 
-An Arduino Uno robot that follows a black track on its own. Two infrared sensors watch the floor, and the Arduino steers by changing how each motor turns. The project covers the whole build: firmware, circuit design, PCB files, CAD drawings and a working prototype.
+An Arduino Uno robot that follows a black track on its own, using infrared sensors to see the line and two DC motors to steer.
 
-![The robot following a track](media/demo.gif)
-
-▶ [Watch the demo clip](media/demo.mp4)
+<a href="media/demo.mp4"><img src="media/demo.gif" alt="The robot following the track" width="100%"></a>
 
 ## Contents
+- [About the project](#about-the-project)
+- [How it was made](#how-it-was-made)
 - [How it works](#how-it-works)
 - [Hardware](#hardware)
+- [PCB and circuit](#pcb-and-circuit)
 - [Getting started](#getting-started)
-- [PCB](#pcb)
-- [CAD model](#cad-model)
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
 - [Future improvements](#future-improvements)
+
+## About the project
+
+This was a group project. The repository contains only the parts of the work that were available to me, so it is not a complete record of everything the team designed, built and tested.
+
+The aim was a small robot that can follow a winding track without any remote control. It brings together mechanical design, electronics and embedded programming.
+
+## How it was made
+
+### 1. Mechanical design
+The components and the robot assembly were modelled in SolidWorks, including the Arduino, motor driver, IR sensor, geared motor, wheel and battery. The drawings record their dimensions, which helps in planning where each part sits. They are kept in the [`cad/`](cad) folder. The design model differs in layout from the prototype in the video.
+
+### 2. Circuit design
+The circuit connects the IR sensors and an L298N motor driver to the Arduino Uno, with a DC-DC buck converter in the power path. The schematic allows for three sensors, while the current firmware uses two.
+
+### 3. PCB design
+A board of about 130 x 80 mm was laid out in EasyEDA to carry these connections more neatly than loose wiring. The Gerber and drill files needed for manufacturing are included.
+
+### 4. Firmware
+The Arduino sketch reads the two sensors continuously and chooses between driving forward, pivoting left, pivoting right and stopping. PWM sets the motor speed.
+
+### 5. Prototype
+The assembled robot was run on a white board with a curved black track, as shown above. The pin mapping in this repository follows the schematic and has not been tested on the pictured prototype.
 
 ## How it works
 
@@ -43,6 +65,16 @@ To pivot, one wheel runs forward while the other runs in reverse, which helps on
 
 More detail is in [docs/hardware.md](docs/hardware.md).
 
+## PCB and circuit
+
+![3D render of the PCB](media/pcb-3d-render.jpg)
+
+Upload [gerbers-fabrication.zip](hardware/gerbers-fabrication.zip) to a PCB manufacturer to order the board.
+
+![Gerber viewer](media/pcb-gerber-view.jpg)
+
+![Circuit diagram](hardware/schematic/circuit-diagram.jpg)
+
 ## Getting started
 
 1. Clone or download this repository.
@@ -53,33 +85,6 @@ More detail is in [docs/hardware.md](docs/hardware.md).
 6. Put the robot on the track with the line between the two sensors.
 
 No external libraries are needed.
-
-## PCB
-
-The board is about 130 × 80 mm and was designed in EasyEDA.
-
-![3D render of the PCB](media/pcb-3d-render.jpg)
-
-Upload [gerbers-fabrication.zip](hardware/gerbers-fabrication.zip) to a PCB manufacturer to order it. The firmware matches its pin layout.
-
-![Gerber viewer](media/pcb-gerber-view.jpg)
-
-### Circuit diagram
-![Circuit diagram](hardware/schematic/circuit-diagram.jpg)
-
-## CAD model
-
-![CAD assembly](cad/model-assembly.jpg)
-
-This is the design model; the built prototype differs from it in layout. Dimensioned drawings:
-
-| | |
-|:-:|:-:|
-| ![Arduino Uno](cad/arduino-uno.jpg) Arduino Uno | ![Motor driver](cad/motor-driver.jpg) Motor driver |
-| ![IR sensor](cad/ir-sensor.jpg) IR sensor | ![Geared motor](cad/dc-geared-motor.jpg) Geared motor |
-| ![Wheel](cad/wheel.jpg) Wheel | ![Battery](cad/battery.jpg) Battery |
-
-[View the full drawing sheet](cad/full-drawing-sheet.jpg)
 
 ## Repository layout
 
