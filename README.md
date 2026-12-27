@@ -18,9 +18,9 @@ An autonomous Arduino Uno robot that follows a black track using infrared sensin
 
 ## About the project
 
-This was a group project. The repository contains only the parts of the work that were available to me, so it is not a complete record of everything the team designed, built and tested.
+This was an academic project consisting of a student team of 5 members. The repository contains only the parts of the work that were available to me, so it is not a complete record of everything the team designed, built and tested.
 
-The aim was a small robot that can follow a winding track without any remote control. It brings together mechanical design, electronics and embedded programming.
+The aim was a robot that can follow a winding track without any remote control. It brings together mechanical design, electronics and embedded programming.
 
 ## SolidWorks design
 
