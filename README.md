@@ -90,7 +90,7 @@ More detail is in [docs/hardware.md](docs/hardware.md).
 
 The design files from the learning exercise are packaged in [gerbers-fabrication.zip](hardware/gerbers-fabrication.zip). Review them before ordering a board.
 
-![Gerber viewer](media/pcb-gerber-view.jpg)
+![Gerber viewer](media/pcb-gerber-view.png)
 
 ![Circuit diagram](hardware/schematic/circuit-diagram.jpg)
 
