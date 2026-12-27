@@ -125,8 +125,6 @@ No external libraries are needed.
 - [Firmware explained](docs/firmware.md)
 - [Testing and troubleshooting](docs/troubleshooting.md)
 
-## Future improvements
-- Use a third sensor (the schematic already has one) for smoother tracking
-- Add proportional or PID control to reduce zig-zagging
-- Search for the line when it is lost, and handle junctions
-- Move ENB to a PWM pin in the next PCB revision
+## Author
+
+Anushree Verma
