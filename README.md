@@ -1,15 +1,16 @@
 # Line Following Robot
 
-An Arduino Uno robot that follows a black track on its own, using infrared sensors to see the line and two DC motors to steer.
+An autonomous Arduino Uno robot that follows a black track using infrared sensing and differential steering, supported by mechanical design in SolidWorks.
 
 <a href="media/demo.mp4"><img src="media/demo.gif" alt="The robot following the track" width="100%"></a>
 
 ## Contents
 - [About the project](#about-the-project)
-- [How it was made](#how-it-was-made)
+- [SolidWorks design](#solidworks-design)
+- [Electronics and build](#electronics-and-build)
 - [How it works](#how-it-works)
 - [Hardware](#hardware)
-- [PCB and circuit](#pcb-and-circuit)
+- [PCB design and circuit](#pcb-design-and-circuit)
 - [Getting started](#getting-started)
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
@@ -21,22 +22,40 @@ This was a group project. The repository contains only the parts of the work tha
 
 The aim was a small robot that can follow a winding track without any remote control. It brings together mechanical design, electronics and embedded programming.
 
-## How it was made
+## SolidWorks design
 
-### 1. Mechanical design
-The components and the robot assembly were modelled in SolidWorks, including the Arduino, motor driver, IR sensor, geared motor, wheel and battery. The drawings record their dimensions, which helps in planning where each part sits. They are kept in the [`cad/`](cad) folder. The design model differs in layout from the prototype in the video.
+Mechanical modelling in SolidWorks was a central part of this project. Each main component was modelled and then brought together in a robot assembly, so that size, placement and fit could be studied in 3D.
 
-### 2. Circuit design
-The circuit connects the IR sensors and an L298N motor driver to the Arduino Uno, with a DC-DC buck converter in the power path. The schematic allows for three sensors, while the current firmware uses two.
+| Model | What the drawing captures | Drawing |
+|-------|---------------------------|---------|
+| Arduino Uno | Board outline, about 66.04 x 53.34 mm | [View](cad/arduino-uno.jpg) |
+| Motor driver | Shield-style board, about 66.71 x 53.08 mm | [View](cad/motor-driver.jpg) |
+| IR sensor | Module body, about 31.24 x 14.22 mm, with emitter and receiver | [View](cad/ir-sensor.jpg) |
+| DC geared motor | Gearbox, shaft and motor can | [View](cad/dc-geared-motor.jpg) |
+| Wheel | 32.5 mm outer radius, spoked hub and a section view of the bore | [View](cad/wheel.jpg) |
+| Battery | Body and terminals | [View](cad/battery.jpg) |
 
-### 3. PCB design
-A board of about 130 x 80 mm was laid out in EasyEDA to carry these connections more neatly than loose wiring. The Gerber and drill files needed for manufacturing are included.
+The work covered:
 
-### 4. Firmware
-The Arduino sketch reads the two sensors continuously and chooses between driving forward, pivoting left, pivoting right and stopping. PWM sets the motor speed.
+- **Part modelling:** building 3D models of the electronic and mechanical components.
+- **Assembly:** combining the parts with the chassis into a [four-wheel robot model](cad/model-assembly.jpg).
+- **Engineering drawings:** producing dimensioned orthographic, isometric and section views, collected on a [drawing sheet](cad/full-drawing-sheet.jpg).
 
-### 5. Prototype
-The assembled robot was run on a white board with a curved black track, as shown above. The pin mapping in this repository follows the schematic and has not been tested on the pictured prototype.
+The assembly is the design model. The prototype in the video differs from it in layout.
+
+## Electronics and build
+
+### Circuit
+The schematic connects the IR sensors and an L298N motor driver to the Arduino Uno, with a DC-DC buck converter in the power path. It allows for three sensors, while the firmware uses two.
+
+### Prototype
+For the working robot, we soldered the connections by hand onto a PCB board.
+
+### PCB design exercise
+Separately, designing a custom board in EasyEDA and generating its Gerber files was a learning exercise in PCB making. The files show the design process and are not presented as the board used on the prototype.
+
+### Firmware
+The Arduino sketch reads two sensors continuously and chooses between driving forward, pivoting left, pivoting right and stopping, with PWM setting motor speed. Its pin mapping follows the schematic and has not been tested on the pictured prototype.
 
 ## How it works
 
@@ -61,15 +80,15 @@ To pivot, one wheel runs forward while the other runs in reverse, which helps on
 | DC geared motors and wheels | Move the robot |
 | DC-DC buck converter (LM2596 type) | Regulates the supply voltage |
 | Battery | Powers everything |
-| Custom PCB and chassis | Hold it all together |
+| Soldered PCB board and chassis | Hold the connections and parts together |
 
 More detail is in [docs/hardware.md](docs/hardware.md).
 
-## PCB and circuit
+## PCB design and circuit
 
 ![3D render of the PCB](media/pcb-3d-render.jpg)
 
-Upload [gerbers-fabrication.zip](hardware/gerbers-fabrication.zip) to a PCB manufacturer to order the board.
+The design files from the learning exercise are packaged in [gerbers-fabrication.zip](hardware/gerbers-fabrication.zip). Review them before ordering a board.
 
 ![Gerber viewer](media/pcb-gerber-view.jpg)
 
